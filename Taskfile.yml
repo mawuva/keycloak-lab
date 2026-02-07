@@ -1,0 +1,17 @@
+version: '3'
+
+includes:
+  env:
+    taskfile: ./tasks/env.yml
+  dev:
+    taskfile: ./tasks/dev.yml
+  prod:
+    taskfile: ./tasks/prod.yml
+  image:
+    taskfile: ./tasks/image.yml
+
+tasks:
+  default:
+    desc: Afficher l'aide
+    cmds:
+      - task --list

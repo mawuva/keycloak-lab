@@ -1,0 +1,62 @@
+# =========================
+# Version control
+# =========================
+.git/
+.gitignore
+
+# =========================
+# IDE & OS
+# =========================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# Environment & Secrets
+# =========================
+.env
+.env.*
+
+# =========================
+# Documentation
+# =========================
+README.md
+LICENSE
+*.md
+
+# =========================
+# Docker (avoid recursive)
+# =========================
+docker-compose*.yml
+Taskfile.yml
+tasks/
+realms/
+
+# =========================
+# Node / Keycloakify source
+# =========================
+node_modules/
+.pnpm-store/
+src/
+package.json
+pnpm-lock.yaml
+tsconfig*.json
+*.tgz
+
+# =========================
+# Build artifacts (not needed in image)
+# =========================
+build/
+dist/
+target/
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/

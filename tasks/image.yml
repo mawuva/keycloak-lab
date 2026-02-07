@@ -1,0 +1,17 @@
+version: '3'
+
+vars:
+  IMAGE_NAME: keycloak
+  IMAGE_TAG: 26.1.1-theme-v1
+  IMAGE: "{{.IMAGE_NAME}}:{{.IMAGE_TAG}}"
+
+tasks:
+  build:
+    desc: Build Keycloak production image
+    cmds:
+      - docker build -f docker/Dockerfile -t {{.IMAGE}} .
+
+  prune:
+    desc: Cleanup unused Docker images (safe)
+    cmds:
+      - docker image prune -f

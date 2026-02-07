@@ -1,0 +1,48 @@
+version: '3'
+
+vars:
+  COMPOSE_DEV: -f docker-compose.base.yml -f docker-compose.dev.yml --env-file .env.dev
+
+tasks:
+  up:
+    desc: Démarrer Keycloak en mode développement
+    cmds:
+      - docker compose {{.COMPOSE_DEV}} up -d
+    silent: false
+
+  down:
+    desc: Arrêter Keycloak en mode développement
+    cmds:
+      - docker compose {{.COMPOSE_DEV}} down
+
+  logs:
+    desc: Afficher les logs en mode développement
+    cmds:
+      - docker compose {{.COMPOSE_DEV}} logs -f
+
+  logs-init:
+    desc: Afficher les logs d'import en mode développement
+    cmds:
+      - docker compose {{.COMPOSE_DEV}} logs -f keycloak-init
+
+  restart:
+    desc: Redémarrer Keycloak en mode développement
+    cmds:
+      - docker compose {{.COMPOSE_DEV}} restart
+
+  restart-init:
+    desc: Redémarrer l'import du realm en mode développement
+    cmds:
+      - docker compose {{.COMPOSE_DEV}} restart keycloak-init
+
+  build:
+    desc: Rebuilder l'image Keycloak pour le développement
+    cmds:
+      - docker compose {{.COMPOSE_DEV}} build
+
+  rebuild:
+    desc: Rebuilder et redémarrer en mode développement
+    cmds:
+      - task: down
+      - task: build
+      - task: up

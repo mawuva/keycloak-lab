@@ -1,0 +1,9 @@
+services:
+  keycloak:
+    container_name: keycloak-sso
+    networks:
+      - keycloak-sso-network
+
+networks:
+  keycloak-sso-network:
+    driver: bridge

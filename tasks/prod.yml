@@ -1,0 +1,29 @@
+version: '3'
+
+vars:
+  IMAGE_NAME: keycloak
+  IMAGE_TAG: 26.1.1-theme-v1
+  IMAGE: "{{.IMAGE_NAME}}:{{.IMAGE_TAG}}"
+  COMPOSE_PROD: -f docker-compose.base.yml -f docker-compose.prod.yml --env-file .env.prod
+
+tasks:
+  up:
+    desc: Démarrer Keycloak en production
+    cmds:
+      - docker compose {{.COMPOSE_PROD}} up -d
+
+  down:
+    desc: Arrêter Keycloak en production
+    cmds:
+      - docker compose {{.COMPOSE_PROD}} down
+
+  logs:
+    desc: Afficher les logs en production
+    cmds:
+      - docker compose {{.COMPOSE_PROD}} logs -f
+
+  deploy:
+    desc: Full production deploy (build image + up)
+    cmds:
+      - docker build -f docker/Dockerfile -t {{.IMAGE}} .
+      - task: up

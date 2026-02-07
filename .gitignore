@@ -1,0 +1,48 @@
+# =========================
+# Environment & Secrets
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# IDE & OS
+# =========================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# Docker
+# =========================
+docker-compose.override.yml
+
+# =========================
+# Keycloak data
+# =========================
+data/
+
+# =========================
+# Build artifacts
+# =========================
+build/
+dist/
+target/
+
+# =========================
+# Node / Keycloakify
+# =========================
+node_modules/
+.pnpm-store/
+*.tgz
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/
